@@ -1,0 +1,101 @@
+<view class="page">
+  <!-- 顶部标题 + 小狗 -->
+  <view class="week-header">
+    <view class="week-nav">
+      <view class="nav-btn" bindtap="prevWeek">〈</view>
+      <text class="week-range">{{weekRange}}</text>
+      <view class="nav-btn" bindtap="nextWeek">〉</view>
+    </view>
+    <image class="dog-calendar" src="/images/dog-calendar.png" mode="aspectFit"></image>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      全部计划
+    </view>
+    <view class="tab {{currentTab === 'mine' ? 'active' : ''}}" bindtap="switchTab" data-tab="mine">
+      我的计划
+    </view>
+  </view>
+
+  <!-- 每日计划卡片 -->
+  <view class="days-container">
+    <block wx:for="{{filteredWeekDays}}" wx:key="date">
+      <view class="day-card">
+        <view class="day-header">
+          <text class="day-name">{{item.dayName}}</text>
+          <text class="day-date">{{item.dateStr}}</text>
+        </view>
+        <view class="meal-list">
+          <block wx:for="{{item.meals}}" wx:key="_id" wx:for-item="meal">
+            <view class="meal-item" bindtap="goToDetail" data-id="{{meal.menuId}}" data-meal="{{meal}}">
+              <image class="meal-img" src="{{meal.images[0] || meal.menuImage || '/images/default-food.png'}}"></image>
+              <view class="meal-info">
+                <text class="meal-name">{{meal.menuName}}</text>
+                <view class="uploader">
+                  <image class="uploader-avatar" src="{{meal.uploaderAvatar || '/images/default-avatar.png'}}"></image>
+                  <text class="uploader-name">{{meal.uploaderName || '家人'}}</text>
+                </view>
+              </view>
+              <view class="delete-btn" catchtap="deletePlan" data-id="{{meal._id}}">🗑️</view>
+            </view>
+          </block>
+          <view class="add-btn" bindtap="addPlan" data-date="{{item.date}}">
+            <text>➕ 添加菜品</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredWeekDays.length === 0}}" class="empty">
+    <image src="/images/empty-plan.png" mode="aspectFit"></image>
+    <text>还没有计划，快去添加吧～</text>
+  </view>
+</view>
+
+<!-- 添加计划弹窗 -->
+<view class="plan-modal" wx:if="{{showAddModal}}">
+  <view class="modal-mask" bindtap="closeModal"></view>
+  <view class="modal-body">
+    <text class="modal-title">选择菜品添加到 {{selectedDateStr}}</text>
+    
+    <!-- 🔥 新增：模糊搜索输入框 -->
+    <view class="search-box">
+      <icon type="search" size="16" color="#C4A08E"></icon>
+      <input 
+        class="search-input" 
+        placeholder="搜索菜品..." 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view class="clear-btn" wx:if="{{searchKeyword}}" bindtap="clearSearch">
+        <text>✕</text>
+      </view>
+    </view>
+
+    <scroll-view class="menu-select-list" scroll-y>
+      <block wx:for="{{filteredMenuList}}" wx:key="_id">
+        <view class="menu-option" bindtap="selectMenuItem" data-item="{{item}}">
+          <image src="{{item.images[0] || item.image || '/images/default-food.png'}}"></image>
+          <view class="option-info">
+            <text class="option-name">{{item.name}}</text>
+            <text class="option-price" wx:if="{{item.price}}">¥{{item.price}}</text>
+            <text class="option-price" wx:else>待定价</text>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{filteredMenuList.length === 0}}" class="empty-tip">
+        <text>没有找到相关菜品</text>
+      </view>
+    </scroll-view>
+
+    <button class="btn-upload-new" bindtap="goToQuickAdd">
+      <text>📸 上传新菜谱</text>
+    </button>
+    <button class="btn-cancel" bindtap="closeModal">取消</button>
+  </view>
+</view>

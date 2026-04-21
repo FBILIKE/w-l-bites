@@ -1,0 +1,109 @@
+<view class="page">
+  <!-- 波浪装饰背景 -->
+  <view class="wave-bg"></view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <!-- 头像选择按钮 -->
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="avatar-edit-badge">
+        <text class="edit-icon">📷</text>
+      </view>
+    </button>
+
+    <!-- 昵称按钮 -->
+    <button class="nickname-btn" bindtap="showNicknameSheet">
+      <text class="nickname-text">{{userInfo.nickName || '点击设置昵称'}}</text>
+      <text class="nickname-hint">✏️</text>
+    </button>
+
+    <!-- 认证状态显示 -->
+    <view class="auth-status" wx:if="{{userRole === 'family'}}">
+      <text class="auth-icon">✅</text>
+      <text class="auth-text">已认证家庭成员</text>
+    </view>
+    <view class="auth-status guest" wx:else>
+      <text class="auth-icon">🔒</text>
+      <text class="auth-text">访客模式 · 仅可查看</text>
+    </view>
+  </view>
+
+  <!-- 家庭认证入口（仅访客显示） -->
+  <view class="auth-section" wx:if="{{userRole !== 'family'}}">
+    <view class="auth-card">
+      <text class="auth-title">🔐 家庭认证</text>
+      <text class="auth-desc">输入家庭口令，解锁全部功能</text>
+      <view class="auth-input-wrapper">
+        <input class="auth-input" type="number" placeholder="请输入6位家庭口令" bindinput="onPasswordInput" value="{{password}}" maxlength="6" />
+        <button class="auth-btn" bindtap="submitFamilyAuth">认证</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能网格 -->
+  <view class="func-grid">
+    <view class="func-item" bindtap="goToUpload">
+      <view class="icon-wrapper" style="background: #FFE4D6;">📸</view>
+      <text>上传菜谱</text>
+    </view>
+    <view class="func-item" bindtap="goToOrders">
+      <view class="icon-wrapper" style="background: #D6E6E8;">📦</view>
+      <text>我的订单</text>
+    </view>
+    <view class="func-item" bindtap="clearCache">
+      <view class="icon-wrapper" style="background: #F0E0D6;">🧹</view>
+      <text>清理缓存</text>
+    </view>
+    <view class="func-item" bindtap="about">
+      <view class="icon-wrapper" style="background: #F5D6C6;">❤️</view>
+      <text>关于我们</text>
+    </view>
+  </view>
+</view>
+
+<!-- 昵称底部弹窗（保持不变） -->
+<view class="nickname-sheet" wx:if="{{showNicknameSheet}}" catchtap="hideNicknameSheet">
+  <view class="sheet-mask" catchtap="hideNicknameSheet"></view>
+  <view class="sheet-content" catchtap="stopPropagation">
+    <view class="sheet-header">
+      <text class="sheet-title">设置昵称</text>
+    </view>
+    <view class="sheet-body">
+      <view class="sheet-option" bindtap="useWechatNickname">
+        <text class="option-icon">👤</text>
+        <text class="option-text">使用微信昵称</text>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button class="sheet-cancel" bindtap="hideNicknameSheet">取消</button>
+    </view>
+  </view>
+</view>
+
+<!-- 昵称输入弹窗（获取微信昵称用） -->
+<view class="nickname-modal" wx:if="{{showNicknameModal}}" catchtap="hideNicknameModal">
+  <view class="modal-mask" catchtap="hideNicknameModal"></view>
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">输入昵称</text>
+      <view class="modal-close" catchtap="hideNicknameModal">✕</view>
+    </view>
+    <view class="modal-body">
+      <input 
+        class="nickname-input-modal" 
+        type="nickname"
+        value="{{tempNickname}}" 
+        placeholder="点击输入，或选择键盘上方的微信昵称"
+        bindinput="onNicknameInput"
+        bindconfirm="confirmNickname"
+        focus="{{showNicknameModal}}"
+      />
+      <text class="input-hint">💡 点击输入框，键盘上方会显示你的微信昵称</text>
+    </view>
+    <view class="modal-footer">
+      <button class="btn-cancel" catchtap="hideNicknameModal">取消</button>
+      <button class="btn-confirm" catchtap="confirmNickname">确定</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="header">
+    <view class="header-content">
+      <image class="header-dog" src="/images/dog-header.png" mode="aspectFit"></image>
+      <view class="header-text">
+        <text class="welcome">今天想吃什么？</text>
+        <text class="slogan">🐾 W&L Bites · 爱心厨房</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-waterfall">
+    <block wx:for="{{menuList}}" wx:key="_id">
+      <view class="food-card" bindtap="goToDetail" data-id="{{item._id}}">
+        <view class="card-img-wrapper">
+          <image class="card-img" src="{{item.images[0] || '/images/default-food.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="paw-print">🐾</view>
+        </view>
+        <view class="card-info">
+          <text class="food-name">{{item.name}}</text>
+          <view class="card-footer">
+            <text class="food-price" wx:if="{{item.price}}">¥{{item.price}}</text>
+            <text class="food-price" wx:else>待定价</text>
+            <view class="add-btn" catchtap="addToCart" data-item="{{item}}">
+              <text class="add-icon">➕</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="cart-float" bindtap="toggleCart">
+    <image class="cart-dog" src="/images/cart-dog.png" mode="aspectFit"></image>
+    <view class="cart-badge" wx:if="{{cartTotal > 0}}">{{cartTotal}}</view>
+    <text class="cart-price">¥{{cartSum}}</text>
+  </view>
+</view>
+
+<view class="cart-popup" wx:if="{{showCart}}">
+  <view class="popup-mask" bindtap="toggleCart"></view>
+  <view class="popup-content">
+    <view class="popup-header">
+      <text class="popup-title">🛒 我的小篮子</text>
+      <view class="close-btn" bindtap="toggleCart">✕</view>
+    </view>
+    <scroll-view class="cart-list" scroll-y>
+      <block wx:for="{{cartItems}}" wx:key="id">
+        <view class="cart-item">
+          <text class="item-name">{{item.name}}</text>
+          <view class="item-control">
+            <view class="qty-btn" bindtap="decreaseQty" data-id="{{item.id}}">−</view>
+            <text class="item-qty">{{item.quantity}}</text>
+            <view class="qty-btn" bindtap="increaseQty" data-id="{{item.id}}">+</view>
+          </view>
+          <text class="item-subtotal">¥{{(item.price || 0) * item.quantity}}</text>
+        </view>
+      </block>
+    </scroll-view>
+    <view class="popup-footer">
+      <input class="remark-input" placeholder="📝 备注（如：少油）" bindinput="onRemarkInput" value="{{orderRemark}}" />
+      <view class="total-row">
+        <text>合计</text>
+        <text class="total-price">¥{{cartSum}}</text>
+      </view>
+      <view class="action-buttons">
+        <button class="btn-clear" bindtap="clearCart">清空</button>
+        <button class="btn-order" bindtap="submitOrder">❤️ 下单</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,181 @@
+.page {
+  padding: 0 20rpx 120rpx;
+  background: #FFF9F5;
+  min-height: 100vh;
+}
+.header {
+  background: #FFFFFF;
+  border-radius: 0 0 40rpx 40rpx;
+  padding: 30rpx 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(196, 160, 142, 0.06);
+}
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #5D4037;
+  display: block;
+}
+.subtitle {
+  font-size: 26rpx;
+  color: #C4A08E;
+  margin-top: 8rpx;
+}
+.form-card {
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(196, 160, 142, 0.06);
+}
+.input-group {
+  margin-bottom: 30rpx;
+}
+.label {
+  font-size: 28rpx;
+  color: #5D4037;
+  margin-bottom: 12rpx;
+  display: block;
+  font-weight: 500;
+}
+.required::after {
+  content: ' *';
+  color: #E08B8B;
+}
+input, textarea {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx 25rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #3E2723;
+  border: 1.5rpx solid #E8C7C0;
+  width: 100%;
+  box-sizing: border-box;
+}
+input {
+  height: 88rpx;
+  line-height: normal;
+}
+textarea {
+  min-height: 200rpx;
+  line-height: 1.6;
+}
+input::placeholder, textarea::placeholder {
+  color: #B8A098;
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* 粘贴识别 */
+.paste-recognize {
+  margin: 20rpx 0 30rpx;
+  text-align: center;
+}
+.btn-paste {
+  background: #FFFFFF;
+  color: #C4A08E;
+  border: 2rpx dashed #E8C7C0;
+  border-radius: 60rpx;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+.btn-paste::after {
+  border: none;
+}
+.paste-hint {
+  font-size: 24rpx;
+  color: #A58374;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.upload-label {
+  margin-bottom: 15rpx;
+}
+.hint {
+  font-size: 24rpx;
+  color: #C4A08E;
+  margin-left: 10rpx;
+}
+.image-uploader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-top: 10rpx;
+}
+.image-item {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05);
+}
+.image-item image {
+  width: 100%;
+  height: 100%;
+  background: #F5E6DE;
+}
+.delete-icon {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 50rpx;
+  height: 50rpx;
+  background: rgba(0,0,0,0.5);
+  color: #FFFFFF;
+  border-radius: 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+}
+.delete-tip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.4);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  text-align: center;
+  padding: 8rpx 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.image-item:active .delete-tip {
+  opacity: 1;
+}
+.add-image-btn {
+  width: 200rpx;
+  height: 200rpx;
+  background: #FFF9F5;
+  border: 2rpx dashed #E8C7C0;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #C4A08E;
+}
+.add-icon {
+  font-size: 50rpx;
+  margin-bottom: 10rpx;
+}
+.add-image-btn text {
+  font-size: 24rpx;
+}
+.submit-btn {
+  background: #E8C7C0;
+  color: #FFFFFF;
+  border-radius: 60rpx;
+  padding: 24rpx 0;
+  font-size: 32rpx;
+  font-weight: 500;
+  box-shadow: 0 8rpx 16rpx rgba(232, 199, 192, 0.3);
+}
+.submit-btn::after {
+  border: none;
+}

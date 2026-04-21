@@ -1,0 +1,398 @@
+/* pages/profile/profile.wxss */
+.page {
+  padding: 0 30rpx 40rpx;
+  background: #FFF9F5;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 波浪装饰背景 */
+.wave-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 360rpx;
+  background: linear-gradient(145deg, #F5E1D8 0%, #FFEAE0 100%);
+  border-radius: 0 0 60rpx 60rpx;
+  z-index: 0;
+}
+
+/* 用户卡片 - 毛玻璃效果 */
+.user-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10rpx);
+  border-radius: 50rpx;
+  padding: 50rpx 40rpx 40rpx;
+  margin: 80rpx 0 40rpx;
+  box-shadow: 0 20rpx 40rpx rgba(180, 120, 100, 0.12);
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 头像按钮 */
+.avatar-btn {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  padding: 0;
+  margin-bottom: 24rpx;
+  background: transparent;
+  border: none;
+  line-height: 1;
+}
+.avatar-btn::after {
+  border: none;
+}
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 5rpx solid #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(160, 100, 80, 0.15);
+  background: #F5E6DE;
+}
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 5rpx;
+  right: 5rpx;
+  width: 52rpx;
+  height: 52rpx;
+  background: #E8C7C0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+}
+.edit-icon {
+  font-size: 28rpx;
+}
+
+/* 昵称按钮 - 关键修复：不换行，完整显示 */
+.nickname-btn {
+  background: transparent;
+  border: none;
+  padding: 12rpx 20rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  max-width: 100%;
+  width: auto;
+}
+.nickname-btn::after {
+  border: none;
+}
+.nickname-text {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #5D4037;
+  white-space: nowrap;          /* 强制不换行 */
+  overflow: hidden;              /* 超出隐藏 */
+  text-overflow: ellipsis;       /* 超出显示省略号 */
+  max-width: 450rpx;             /* 根据实际情况调整，防止过长遮挡编辑图标 */
+}
+.nickname-hint {
+  font-size: 32rpx;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: #A58374;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8rpx 24rpx;
+  border-radius: 40rpx;
+  backdrop-filter: blur(5rpx);
+}
+
+/* 功能网格 */
+.func-grid {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 40rpx 20rpx;
+  box-shadow: 0 12rpx 30rpx rgba(196, 160, 142, 0.08);
+}
+.func-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+.icon-wrapper {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 35rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 6rpx 12rpx rgba(0,0,0,0.05);
+  transition: transform 0.15s;
+}
+.func-item:active .icon-wrapper {
+  transform: scale(0.94);
+}
+.func-item text {
+  font-size: 26rpx;
+  color: #5D4037;
+  font-weight: 500;
+}
+
+/* ========== 底部弹窗（ActionSheet） ========== */
+.nickname-sheet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+}
+.sheet-mask {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+.sheet-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #F8F8F8;
+  border-radius: 24rpx 24rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-header {
+  padding: 30rpx 30rpx 20rpx;
+  text-align: center;
+}
+.sheet-title {
+  font-size: 28rpx;
+  color: #8E8E93;
+}
+.sheet-body {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin: 0 20rpx 20rpx;
+  overflow: hidden;
+}
+.sheet-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36rpx 30rpx;
+  background: #FFFFFF;
+  transition: background 0.15s;
+}
+.sheet-option:active {
+  background: #F5F5F7;
+}
+.option-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+.option-text {
+  font-size: 34rpx;
+  color: #007AFF;
+  font-weight: 500;
+}
+.sheet-footer {
+  padding: 20rpx;
+}
+.sheet-cancel {
+  width: 100%;
+  background: #FFFFFF;
+  color: #007AFF;
+  border-radius: 20rpx;
+  padding: 30rpx 0;
+  font-size: 36rpx;
+  font-weight: 600;
+  text-align: center;
+}
+.sheet-cancel::after {
+  border: none;
+}
+.sheet-cancel:active {
+  background: #F5F5F7;
+}
+
+/* ========== 获取微信昵称弹窗 ========== */
+.nickname-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-end;
+}
+.modal-mask {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+}
+.modal-content {
+  position: relative;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 30rpx;
+  animation: slideUp 0.25s ease;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+.modal-close {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #8E8E93;
+}
+.modal-body {
+  margin-bottom: 30rpx;
+}
+.nickname-input-modal {
+  width: 100%;
+  padding: 24rpx 20rpx;
+  font-size: 32rpx;
+  background: #F5F5F7;
+  border-radius: 16rpx;
+  color: #1A1A1A;
+}
+.input-hint {
+  font-size: 24rpx;
+  color: #A58374;
+  margin-top: 12rpx;
+  display: block;
+}
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.btn-cancel, .btn-confirm {
+  flex: 1;
+  padding: 24rpx 0;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  text-align: center;
+}
+.btn-cancel {
+  background: #F5F5F7;
+  color: #6B6B70;
+}
+.btn-confirm {
+  background: #E8C7C0;
+  color: #FFFFFF;
+}
+.btn-cancel::after, .btn-confirm::after {
+  border: none;
+}
+/* 认证状态 */
+.auth-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20rpx;
+  padding: 10rpx 24rpx;
+  background: rgba(232, 199, 192, 0.3);
+  border-radius: 40rpx;
+}
+.auth-status.guest {
+  background: rgba(180, 180, 180, 0.15);
+}
+.auth-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+.auth-text {
+  font-size: 26rpx;
+  color: #5D4037;
+}
+
+/* 认证卡片 */
+.auth-section {
+  margin: 30rpx 0;
+}
+.auth-card {
+  background: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 24rpx rgba(196, 160, 142, 0.08);
+}
+.auth-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #5D4037;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.auth-desc {
+  font-size: 26rpx;
+  color: #A58374;
+  display: block;
+  margin-bottom: 30rpx;
+}
+.auth-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.auth-input {
+  flex: 1;
+  background: #FFF9F5;
+  border-radius: 60rpx;
+  padding: 24rpx 30rpx;
+  font-size: 32rpx;
+  border: 1rpx solid #E8C7C0;
+  text-align: center;
+  letter-spacing: 8rpx;
+}
+.auth-btn {
+  width: 160rpx;
+  background: #E8C7C0;
+  color: #FFFFFF;
+  border-radius: 60rpx;
+  padding: 24rpx 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+}
+.auth-btn::after {
+  border: none;
+}

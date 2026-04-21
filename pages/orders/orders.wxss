@@ -1,0 +1,117 @@
+.page {
+  padding: 20rpx;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+.title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #5D4037;
+}
+.dog-chef {
+  width: 80rpx;
+  height: 80rpx;
+}
+.tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 60rpx;
+  padding: 8rpx;
+  margin-bottom: 30rpx;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  color: #8D6E63;
+  border-radius: 60rpx;
+}
+.tab.active {
+  background: #E8C7C0;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.order-card {
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(196, 160, 142, 0.04);
+}
+.order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.user {
+  display: flex;
+  align-items: center;
+}
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 28rpx;
+  margin-right: 15rpx;
+}
+.status {
+  font-size: 26rpx;
+  padding: 8rpx 20rpx;
+  background: #F5E6DE;
+  border-radius: 40rpx;
+  color: #8D6E63;
+}
+.status.completed {
+  background: #E8C7C0;
+  color: #FFFFFF;
+}
+.foods {
+  margin: 15rpx 0;
+}
+.food-line {
+  display: block;
+  font-size: 28rpx;
+  color: #5D4037;
+  padding: 6rpx 0;
+}
+.remark {
+  font-size: 26rpx;
+  color: #C4A08E;
+  margin: 15rpx 0;
+  padding: 10rpx 15rpx;
+  background: #FFF9F5;
+  border-radius: 20rpx;
+}
+.order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15rpx;
+}
+.total {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #E08B8B;
+}
+.finish-btn {
+  background: #C4A08E;
+  color: #FFFFFF;
+  border-radius: 40rpx;
+  padding: 10rpx 30rpx;
+  font-size: 26rpx;
+}
+.empty {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #C4A08E;
+}
+.empty image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+}

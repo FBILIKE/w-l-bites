@@ -1,0 +1,7 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "下周计划",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FFF9F5",
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,40 @@
+<view class="page">
+  <swiper class="image-swiper" indicator-dots="{{images.length > 1}}" autoplay="{{false}}" circular="{{true}}">
+    <block wx:for="{{images}}" wx:key="*this">
+      <swiper-item>
+        <image class="swiper-image" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="info-card">
+    <text class="food-name">{{item.name}}</text>
+    <text class="food-price" wx:if="{{item.price}}">¥{{item.price}}</text>
+    <text class="food-price" wx:else>价格待定</text>
+    <view class="divider"></view>
+    <text class="desc-label">📋 菜品故事</text>
+    <text class="food-desc">{{item.description || '这道菜还没有故事，等你来写～'}}</text>
+  </view>
+
+  <view class="action-bar">
+    <button class="btn-cart" bindtap="addToCart">🛒 点餐</button>
+    <button class="btn-plan" bindtap="planToWeekly">📅 规划</button>
+    <button class="btn-edit" bindtap="goToEdit">✏️ 编辑</button>
+    <button class="btn-delete" bindtap="hideFromMenu">🚫 移除</button>
+  </view>
+</view>
+
+<view class="date-picker-modal" wx:if="{{showDatePicker}}">
+  <view class="modal-mask" bindtap="closeDatePicker"></view>
+  <view class="picker-body">
+    <text class="picker-title">🐶 选个日子吧</text>
+    <view class="date-list">
+      <block wx:for="{{weekDates}}" wx:key="date">
+        <view class="date-item" bindtap="selectPlanDate" data-date="{{item.date}}" data-datestr="{{item.dateStr}}">
+          <text>{{item.dayName}} {{item.dateStr}}</text>
+        </view>
+      </block>
+    </view>
+    <button class="btn-cancel" bindtap="closeDatePicker">取消</button>
+  </view>
+</view>

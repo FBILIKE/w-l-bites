@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/weekly/weekly",
+    "pages/orders/orders",
+    "pages/profile/profile",
+    "pages/upload/upload",
+    "pages/detail/detail",
+    "pages/edit/edit",
+    "pages/quick-add/quick-add"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff5e6",
+    "navigationBarTitleText": "W&L Bites",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.clipboard": {
+      "desc": "用于识别您复制的菜谱文字，自动填写菜品信息"
+    }
+  },
+  "tabBar": {
+    "color": "#8b8b8b",
+    "selectedColor": "#e9b19b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "菜单",
+        "iconPath": "images/tab-menu.png",
+        "selectedIconPath": "images/tab-menu-active.png"
+      },
+      {
+        "pagePath": "pages/weekly/weekly",
+        "text": "下周计划",
+        "iconPath": "images/tab-weekly.png",
+        "selectedIconPath": "images/tab-weekly-active.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "订单",
+        "iconPath": "images/tab-orders.png",
+        "selectedIconPath": "images/tab-orders-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

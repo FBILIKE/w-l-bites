@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="header">
+    <text class="title">📋 小厨房订单</text>
+    <image class="dog-chef" src="/images/dog-chef.png" mode="aspectFit"></image>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+    <view class="tab {{currentTab === 'mine' ? 'active' : ''}}" bindtap="switchTab" data-tab="mine">我的</view>
+  </view>
+
+  <view class="order-list">
+    <block wx:for="{{filteredOrders}}" wx:key="_id">
+      <view class="order-card">
+        <view class="order-header">
+          <view class="user">
+            <image class="avatar" src="{{item.userAvatar || '/images/default-avatar.png'}}"></image>
+            <text>{{item.userName || '家人'}}</text>
+          </view>
+          <text class="status {{item.status}}">{{item.status === 'pending' ? '🔥 制作中' : '✅ 已完成'}}</text>
+        </view>
+        <view class="foods">
+          <block wx:for="{{item.items}}" wx:key="id" wx:for-item="food">
+            <text class="food-line">{{food.name}} x{{food.quantity}}</text>
+          </block>
+        </view>
+        <view wx:if="{{item.remark}}" class="remark">📝 {{item.remark}}</view>
+        <view class="order-footer">
+          <text class="total">共 ¥{{item.total}}</text>
+          <button wx:if="{{item.status === 'pending'}}" class="finish-btn" size="mini" bindtap="finishOrder" data-id="{{item._id}}">完成</button>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{filteredOrders.length === 0}}" class="empty">
+      <image src="/images/empty-order.png" mode="aspectFit"></image>
+      <text>还没有订单，去点些好吃的吧～</text>
+    </view>
+  </view>
+</view>

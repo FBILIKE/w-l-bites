@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="header">
+    <view class="header-content">
+      <image class="header-dog" src="/images/dog-header.png" mode="aspectFit"></image>
+      <view class="header-text">
+        <text class="title">✏️ 编辑菜谱</text>
+        <text class="subtitle">修改一下，让它更完美～</text>
+      </view>
+    </view>
+  </view>
+
+  <form bindsubmit="submitEdit">
+    <view class="form-card">
+      <view class="input-group">
+        <text class="label required">🍲 菜品名称</text>
+        <input name="name" value="{{item.name}}" placeholder="如：妈妈的拿手红烧肉" />
+      </view>
+      <view class="input-group">
+        <text class="label">💰 价格（选填）</text>
+        <input name="price" type="digit" value="{{item.price}}" placeholder="38.8" />
+      </view>
+      <view class="input-group">
+        <text class="label">📝 描述（选填）</text>
+        <textarea 
+          name="description" 
+          value="{{item.description}}"
+          placeholder="{{item.description ? '' : '说说这道菜的故事...'}}" 
+          maxlength="100"
+        ></textarea>
+      </view>
+
+      <view class="upload-label">
+        <text class="label required">📸 菜品图片（最多5张）</text>
+        <text class="hint">点击图片可删除，点击下方按钮添加</text>
+      </view>
+      <view class="image-uploader">
+        <block wx:for="{{images}}" wx:key="*this">
+          <view class="image-item" bindtap="removeImage" data-index="{{index}}">
+            <image src="{{item}}" mode="aspectFill"></image>
+            <view class="delete-icon">✕</view>
+            <view class="delete-tip">点击删除</view>
+          </view>
+        </block>
+        <view class="add-image-btn" wx:if="{{images.length < 5}}" bindtap="chooseImage">
+          <text class="add-icon">📷</text>
+          <text>添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-bar">
+      <button class="btn-cancel" bindtap="cancel">取消</button>
+      <button class="btn-save" form-type="submit" loading="{{uploading}}">
+        <text>💾 保存修改</text>
+      </button>
+    </view>
+  </form>
+</view>
