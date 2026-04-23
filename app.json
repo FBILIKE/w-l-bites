@@ -15,11 +15,6 @@
     "navigationBarTitleText": "W&L Bites",
     "navigationBarTextStyle": "black"
   },
-  "permission": {
-    "scope.clipboard": {
-      "desc": "用于识别您复制的菜谱文字，自动填写菜品信息"
-    }
-  },
   "tabBar": {
     "color": "#8b8b8b",
     "selectedColor": "#e9b19b",
