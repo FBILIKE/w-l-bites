@@ -2,10 +2,11 @@ const db = wx.cloud.database();
 const menuCollection = db.collection('menu');
 const planCollection = db.collection('weekly_plans');
 const app = getApp();
+const config = require('../../config.js');  // 引入配置文件
 
 // ========== 百度OCR配置（请替换为你的API Key和Secret Key） ==========
-const BAIDU_OCR_API_KEY = 'nHWMBnAFOMC4KpbSrcfJc3EB';
-const BAIDU_OCR_SECRET_KEY = 'PwgTczNLofOZYGY2itZNAv7oe5Xw4PcY';
+const BAIDU_OCR_API_KEY = config.BAIDU_OCR_API_KEY;
+const BAIDU_OCR_SECRET_KEY = config.BAIDU_OCR_SECRET_KEY;
 let baiduAccessToken = null;
 let tokenExpireTime = 0;
 
