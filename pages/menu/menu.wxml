@@ -1,20 +1,22 @@
 <view class="page">
-  <view class="header">
+  <view class="header kitchen-hero">
     <view class="header-content">
       <image class="header-dog" src="/images/dog-header.png" mode="aspectFit"></image>
       <view class="header-text">
+        <text class="kitchen-kicker">W&amp;L BITES / 家庭厨房</text>
         <text class="welcome">今天想吃什么？</text>
-        <text class="slogan">🐾 W&L Bites · 爱心厨房</text>
+        <text class="slogan">逛逛菜谱，把想吃的放进菜篮。</text>
       </view>
     </view>
   </view>
 
+  <view class="menu-heading"><text class="kitchen-section">家常菜单</text><text class="menu-count">{{menuList.length}} 道菜</text></view>
+  <view class="kitchen-empty menu-empty" wx:if="{{menuList.length === 0}}"><text class="kitchen-empty-title">菜单还没有菜品</text><text>可以去「我的」上传第一道菜谱。</text></view>
   <view class="menu-waterfall">
     <block wx:for="{{menuList}}" wx:key="_id">
       <view class="food-card" bindtap="goToDetail" data-id="{{item._id}}">
         <view class="card-img-wrapper">
           <image class="card-img" src="{{item.images[0] || '/images/default-food.png'}}" mode="aspectFill" lazy-load></image>
-          <view class="paw-print">🐾</view>
         </view>
         <view class="card-info">
           <text class="food-name">{{item.name}}</text>
@@ -22,7 +24,7 @@
             <text class="food-price" wx:if="{{item.price}}">¥{{item.price}}</text>
             <text class="food-price" wx:else>待定价</text>
             <view class="add-btn" catchtap="addToCart" data-item="{{item}}">
-              <text class="add-icon">➕</text>
+              <text class="add-icon">+</text>
             </view>
           </view>
         </view>
@@ -33,7 +35,7 @@
   <view class="cart-float" bindtap="toggleCart">
     <image class="cart-dog" src="/images/cart-dog.png" mode="aspectFit"></image>
     <view class="cart-badge" wx:if="{{cartTotal > 0}}">{{cartTotal}}</view>
-    <text class="cart-price">¥{{cartSum}}</text>
+    <text class="cart-label">菜篮</text><text class="cart-price">¥{{cartSum}}</text>
   </view>
 </view>
 
@@ -41,10 +43,11 @@
   <view class="popup-mask" bindtap="toggleCart"></view>
   <view class="popup-content">
     <view class="popup-header">
-      <text class="popup-title">🛒 我的小篮子</text>
+      <text class="popup-title">我的菜篮</text>
       <view class="close-btn" bindtap="toggleCart">✕</view>
     </view>
     <scroll-view class="cart-list" scroll-y>
+      <view class="kitchen-empty" wx:if="{{cartItems.length === 0}}">菜篮还空着，先挑一道想吃的吧。</view>
       <block wx:for="{{cartItems}}" wx:key="id">
         <view class="cart-item">
           <text class="item-name">{{item.name}}</text>
@@ -65,7 +68,7 @@
       </view>
       <view class="action-buttons">
         <button class="btn-clear" bindtap="clearCart">清空</button>
-        <button class="btn-order" bindtap="submitOrder">❤️ 下单</button>
+        <button class="btn-order" bindtap="submitOrder">确认下单</button>
       </view>
     </view>
   </view>

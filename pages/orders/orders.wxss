@@ -115,3 +115,22 @@
   height: 200rpx;
   margin-bottom: 30rpx;
 }
+
+.page { padding:24rpx 28rpx 42rpx; background:#FAF6EF; box-sizing:border-box; }
+.header { padding:30rpx 26rpx; margin:0 0 22rpx; background:#F3E5D7; box-shadow:none; }
+.dog-chef { flex:none; }
+.title { display:block; font-size:46rpx; color:#29221D; font-weight:800; margin-top:8rpx; }
+.tabs { background:#EFE6DA; padding:6rpx; border-radius:18rpx; box-shadow:none; }
+.tab { color:#685E54; }
+.tab.active { background:#FFFDF9; color:#A13D28; border-radius:14rpx; }
+.order-card { background:#FFFDF9; border:1rpx solid #EBDDCE; box-shadow:none; border-radius:22rpx; }
+.user,.food-line { color:#29221D; }
+.food-line { display:flex; justify-content:space-between; gap:16rpx; line-height:1.55; margin-bottom:8rpx; }
+.food-qty { flex:none; color:#685E54; font-variant-numeric:tabular-nums; }
+.status { background:#E7EBDA; color:#375128; border-radius:99rpx; }
+.status.pending { background:#F6E4D5; color:#8B3725; }
+.remark { background:#F4EDE3; color:#685E54; border-radius:12rpx; }
+.order-footer { border-top:1rpx solid #EBDDCE; padding-top:16rpx; }
+.total { color:#A13D28; }
+.finish-btn { background:#A13D28; color:#fff; min-width:110rpx; min-height:62rpx; padding:0 12rpx; }
+.empty { color:#685E54; }

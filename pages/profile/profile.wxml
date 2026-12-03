@@ -2,6 +2,7 @@
   <!-- 波浪装饰背景 -->
   <view class="wave-bg"></view>
 
+  <view class="profile-intro"><text class="kitchen-kicker">MY KITCHEN / 个人中心</text><text class="kitchen-hero-title">我的厨房</text></view>
   <!-- 用户信息卡片 -->
   <view class="user-card">
     <!-- 头像选择按钮 -->
@@ -42,6 +43,7 @@
   </view>
 
   <!-- 功能网格 -->
+  <text class="kitchen-section profile-section">常用功能</text>
   <view class="func-grid">
     <view class="func-item" bindtap="goToUpload">
       <view class="icon-wrapper" style="background: #FFE4D6;">📸</view>

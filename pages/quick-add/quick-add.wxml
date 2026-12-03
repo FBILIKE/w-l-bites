@@ -1,26 +1,28 @@
 <view class="page">
-  <view class="header">
+  <view class="header kitchen-hero">
     <view class="header-content">
       <image class="header-dog" src="/images/dog-header.png" mode="aspectFit"></image>
       <view class="header-text">
-        <text class="title">✨ 快速添加</text>
-        <text class="subtitle">{{targetDateStr ? '添加到 ' + targetDateStr : ''}}</text>
+        <text class="kitchen-kicker">QUICK ADD / 餐桌计划</text>
+        <text class="title">快速添加</text>
+        <text class="subtitle">{{targetDateStr ? '添加到 ' + targetDateStr : '新菜品可加入计划，也可只保存到菜单。'}}</text>
       </view>
     </view>
   </view>
 
   <form>
     <view class="form-card">
+      <text class="form-section">菜品资料</text>
       <view class="input-group">
-        <text class="label required">🍲 菜品名称</text>
+        <text class="label required">菜品名称</text>
         <input name="name" placeholder="如：妈妈的拿手红烧肉" value="{{name}}" bindinput="onNameInput" />
       </view>
       <view class="input-group">
-        <text class="label">💰 价格（选填）</text>
+        <text class="label">价格（选填）</text>
         <input name="price" type="digit" placeholder="38.8" value="{{price}}" bindinput="onPriceInput" />
       </view>
       <view class="input-group">
-        <text class="label">📝 描述（选填）</text>
+        <text class="label">描述（选填）</text>
         <textarea name="description" placeholder="说说这道菜的故事..." maxlength="200" value="{{description}}" bindinput="onDescInput"></textarea>
       </view>
 
@@ -33,7 +35,7 @@
       </view>
 
       <view class="upload-label">
-        <text class="label required">📸 菜品图片（最多5张）</text>
+        <text class="label required">菜品图片（最多 5 张）</text>
         <text class="hint">点击图片可删除，点击下方按钮添加</text>
       </view>
       <view class="image-uploader">
@@ -54,10 +56,10 @@
     <view class="action-bar">
       <button class="btn-cancel" bindtap="cancel">取消</button>
       <button class="btn-plan" bindtap="submitAddWithPlan" loading="{{uploading}}">
-        <text>📅 加入计划</text>
+        <text>加入计划</text>
       </button>
       <button class="btn-menu" bindtap="submitAddToMenuOnly" loading="{{uploadingMenu}}">
-        <text>📋 仅菜单</text>
+        <text>仅保存菜单</text>
       </button>
     </view>
   </form>

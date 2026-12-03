@@ -265,3 +265,24 @@
   color: #A58374;
   font-size: 28rpx;
 }
+
+.page { padding:24rpx 28rpx 42rpx; box-sizing:border-box; background:#FAF6EF; }
+.week-intro { padding:30rpx 26rpx; margin-bottom:16rpx; }
+.week-header { background:#FFFDF9; border:1rpx solid #EBDDCE; box-shadow:none; border-radius:22rpx; padding:14rpx 18rpx; margin-bottom:20rpx; }
+.nav-btn { width:72rpx; height:72rpx; background:#F3E5D7; color:#29221D; }
+.week-range { color:#29221D; text-align:center; }
+.tabs { background:#EFE6DA; padding:6rpx; border-radius:18rpx; box-shadow:none; }
+.tab { color:#685E54; }
+.tab.active { background:#FFFDF9; color:#A13D28; border-radius:14rpx; }
+.day-card { background:#FFFDF9; border:1rpx solid #EBDDCE; box-shadow:none; border-radius:22rpx; }
+.day-header { align-items:center; padding-bottom:14rpx; border-bottom:1rpx solid #EBDDCE; }
+.day-name,.meal-name { color:#29221D; }
+.day-date { color:#685E54; background:#F3E5D7; padding:6rpx 14rpx; border-radius:99rpx; }
+.uploader-name { color:#685E54; }
+.add-btn { background:#F3E5D7; color:#A13D28; border:0; border-radius:14rpx; }
+.modal-body { background:#FFFDF9; box-sizing:border-box; padding-bottom:calc(24rpx + env(safe-area-inset-bottom)); }
+.modal-title,.option-name { color:#29221D; }
+.menu-select-list { height:260rpx; max-height:32vh; }
+.search-box,.btn-cancel { background:#F3E5D7; color:#29221D; }
+.option-price { color:#A13D28; }
+.btn-upload-new { color:#fff; background:#A13D28; }

@@ -1,10 +1,11 @@
 <view class="page">
   <!-- 顶部标题 + 小狗 -->
+  <view class="kitchen-hero week-intro"><text class="kitchen-kicker">MEAL PLANNER / 一周安排</text><text class="kitchen-hero-title">一周餐桌</text><text class="kitchen-subtitle">按天安排想吃的菜，也可以随时调整。</text></view>
   <view class="week-header">
     <view class="week-nav">
-      <view class="nav-btn" bindtap="prevWeek">〈</view>
+      <view class="nav-btn" bindtap="prevWeek" aria-label="上一周">‹</view>
       <text class="week-range">{{weekRange}}</text>
-      <view class="nav-btn" bindtap="nextWeek">〉</view>
+      <view class="nav-btn" bindtap="nextWeek" aria-label="下一周">›</view>
     </view>
     <image class="dog-calendar" src="/images/dog-calendar.png" mode="aspectFit"></image>
   </view>
@@ -30,7 +31,7 @@
         <view class="meal-list">
           <block wx:for="{{item.meals}}" wx:key="_id" wx:for-item="meal">
             <view class="meal-item" bindtap="goToDetail" data-id="{{meal.menuId}}" data-meal="{{meal}}">
-              <image class="meal-img" src="{{meal.images[0] || meal.menuImage || '/images/default-food.png'}}"></image>
+              <image class="meal-img" mode="aspectFill" src="{{meal.images[0] || meal.menuImage || '/images/default-food.png'}}"></image>
               <view class="meal-info">
                 <text class="meal-name">{{meal.menuName}}</text>
                 <view class="uploader">
@@ -42,7 +43,7 @@
             </view>
           </block>
           <view class="add-btn" bindtap="addPlan" data-date="{{item.date}}">
-            <text>➕ 添加菜品</text>
+            <text>＋ 添加菜品</text>
           </view>
         </view>
       </view>
@@ -94,7 +95,7 @@
     </scroll-view>
 
     <button class="btn-upload-new" bindtap="goToQuickAdd">
-      <text>📸 上传新菜谱</text>
+      <text>上传新菜谱</text>
     </button>
     <button class="btn-cancel" bindtap="closeModal">取消</button>
   </view>

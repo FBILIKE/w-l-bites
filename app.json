@@ -11,14 +11,14 @@
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff5e6",
+    "navigationBarBackgroundColor": "#FAF6EF",
     "navigationBarTitleText": "W&L Bites",
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
-    "color": "#8b8b8b",
-    "selectedColor": "#e9b19b",
-    "backgroundColor": "#ffffff",
+    "color": "#685E54",
+    "selectedColor": "#A13D28",
+    "backgroundColor": "#FFFDF9",
     "borderStyle": "white",
     "list": [
       {

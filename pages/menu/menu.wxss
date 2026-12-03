@@ -272,3 +272,34 @@
   font-size: 30rpx;
   padding: 20rpx 0;
 }
+
+.page { padding:24rpx 28rpx 190rpx; box-sizing:border-box; }
+.header { padding:32rpx 28rpx; margin:0 0 34rpx; background:#F3E5D7; border-radius:28rpx; box-shadow:none; }
+.header-content { flex-direction:row-reverse; justify-content:space-between; }
+.header-text { flex:1; min-width:0; }
+.header-dog { flex:none; width:124rpx; height:124rpx; margin:0 0 0 14rpx; }
+.welcome { color:#29221D; font-size:48rpx; line-height:1.25; margin:8rpx 0 0; font-weight:800; }
+.slogan { color:#685E54; font-size:24rpx; margin-top:12rpx; line-height:1.5; }
+.menu-heading { display:flex; align-items:baseline; justify-content:space-between; }
+.menu-count { font-size:24rpx; color:#685E54; }
+.menu-waterfall { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20rpx; column-count:auto; column-gap:20rpx; row-gap:20rpx; }
+.food-card { margin:0; min-width:0; border-radius:22rpx; border:1rpx solid #EBDDCE; box-shadow:none; background:#FFFDF9; }
+.card-img { display:block; height:220rpx; }
+.card-info { padding:18rpx; }
+.food-name { color:#29221D; font-size:28rpx; margin-bottom:12rpx; }
+.food-price { color:#A13D28; }
+.add-btn { color:#fff; background:#A13D28; width:68rpx; flex:none; height:68rpx; }
+.add-icon { color:#fff; font-size:40rpx; line-height:1; }
+.cart-float { left:auto; right:28rpx; bottom:24rpx; width:auto; min-width:205rpx; height:88rpx; padding:0 22rpx 0 8rpx; background:#29221D; color:#fff; display:flex; justify-content:center; border-radius:99rpx; gap:8rpx; }
+.cart-label { color:#fff; font-size:24rpx; margin-left:4rpx; }
+.cart-dog { width:74rpx; height:74rpx; }
+.cart-price { margin-left:4rpx; padding:0; background:transparent; color:#fff; font-size:24rpx; }
+.cart-badge { background:#A13D28; color:#fff; }
+.popup-content { background:#FFFDF9; padding-bottom:calc(28rpx + env(safe-area-inset-bottom)); }
+.popup-title,.item-name,.total-row,.item-qty { color:#29221D; }
+.total-price,.item-subtotal { color:#A13D28; }
+.cart-list { height:260rpx; max-height:33vh; flex:none; }
+.item-name { min-width:0; overflow-wrap:break-word; }
+.qty-btn,.close-btn { background:#F3E5D7; color:#29221D; }
+.remark-input,.btn-clear { background:#F3E5D7; color:#29221D; }
+.btn-order { background:#A13D28; color:#fff; }
